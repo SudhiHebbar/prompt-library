@@ -879,10 +879,8 @@ slide-3:
 
 **Font specification:**
 ```xml
-<a:rPr>
+<a:rPr sz="1800" b="1">  <!-- 18pt, bold -->
   <a:latin typeface="Arial"/>
-  <a:sz val="1800"/>  <!-- 18pt -->
-  <a:b val="1"/>  <!-- bold -->
 </a:rPr>
 ```
 
