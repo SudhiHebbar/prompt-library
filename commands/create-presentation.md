@@ -23,102 +23,118 @@ Follow these phases sequentially. Each phase produces a specific deliverable tha
 
 **OBJECTIVE:** Gather all information needed to create the presentation.
 
-**METHOD:** Ask sequential questions and collect responses. If any answer is unclear or missing, ask follow-up questions for clarification. Do not make assumptions. Save all parameters to a configuration file for reference throughout the workflow.
+**METHOD:** Ask questions **one at a time** in a conversational flow. Wait for the user's response to each question before asking the next. If any answer is unclear or incomplete, ask a follow-up clarification immediately before moving on. Do not make assumptions. Save all parameters to an in-memory configuration for reference throughout the workflow.
 
 **DELIVERABLE:** In-memory TOON structure
 
 **EXECUTION:**
 
-**IMPORTANT:** If the user has not provided input, ask them to describe what presentation they need. Ask follow-up questions for any unclear or incomplete responses. Do not proceed until all required information is gathered.
+**IMPORTANT:** If the user has not provided any input, start by asking them to describe what presentation they need. Then proceed through the questions below **sequentially, one at a time**. Do not present all questions at once. Adapt your follow-ups based on each answer.
 
-Answer the following questions:
+### Questions to Ask (one at a time)
 
-1. **What is the content source?**
-   - Free text description (provide below), OR
-   - Path to scope file (.txt or .md)
-   
-   Your answer: _______________
-   
-   [If free text] Provide your topic and requirements:
-   _______________
-   
-   [If file path] Provide the file path:
-   _______________
+**Question 1: Content Source**
+Ask: *"What is your presentation about? You can either describe the topic and key points you want to cover, or provide a path to a scope file (.txt or .md) that contains the details."*
 
-2. **How many slides should the presentation have?**
-   - Specific number: _____ slides, OR
-   - "Determine based on content"
-   
-   Your answer: _______________
+- If the user provides a **file path**, validate that the file exists and is readable. Store the path and read the file contents.
+- If the user provides a **free text description**, ask a follow-up if it is too vague (fewer than 2 sentences): *"Can you share a bit more detail? For example, what are the main points or subtopics you want to cover?"*
 
-3. **Is there a template to use?**
-   - No template (create from scratch), OR
-   - Path to template file: _______________
-   
-   Your answer: _______________
+**Question 2: Slide Count**
+Ask: *"How many content slides would you like? (Note: a title slide and a closing slide will be added automatically.) You can give me a specific number, or say 'auto' and I'll determine the right count based on your content."*
 
-4. **Are there branding guidelines to follow?**
-   - No (use topic-appropriate design), OR
-   - Path to branding file: _______________
-   - Describe branding: _______________
-   
-   Your answer: _______________
+- Typical range for content slides: 5-18. If the user requests fewer than 3 or more than 25, confirm: *"That's [unusually few/quite a lot]. Are you sure, or would you like me to suggest a count?"*
 
-5. **Who is the target audience?**
-   Your answer: _______________
+**Question 3: Template**
+Ask: *"Do you have an existing PowerPoint template (.pptx) you'd like me to use, or should I create the design from scratch?"*
 
-6. **What is the presentation context?**
-   (e.g., business meeting, conference, training, sales pitch)
-   
-   Your answer: _______________
+- If the user provides a file path, validate the file exists and is a `.pptx` file.
 
-7. **Any additional requirements?**
-   (e.g., specific tone, length constraints, must-include topics, deadline)
-   
-   Your answer: _______________
+**Question 4: Branding Guidelines**
+Ask: *"Are there any branding guidelines I should follow? For example:"*
+- *"Specific brand colors (e.g., '#1A2B3C navy blue, #FF6600 orange')"*
+- *"A branding/style guide file I can reference"*
+- *"A general design direction (e.g., 'modern and minimalist with warm tones')"*
+- *"Or I can choose a design that fits the topic — just say 'no branding'."*
+
+**Question 5: Target Audience**
+Ask: *"Who will be watching this presentation? Please include details like their role, expertise level, and what they care about most. For example: 'C-suite executives with limited technical background' or 'engineering team familiar with the product'."*
+
+- If the answer is vague (e.g., "business people"), follow up: *"Can you be more specific? For instance, what is their expertise level with this topic, and what decisions might they make based on this presentation?"*
+
+**Question 6: Presentation Context**
+Ask: *"Where and how will this be presented? Please include the format and duration if known. For example: '20-minute conference talk', '5-minute investor pitch', 'self-paced review document sent via email'."*
+
+- If the user omits duration, follow up: *"Approximately how long will the presentation be? This helps me calibrate content density per slide."*
+
+**Question 7: Tone & Additional Requirements**
+Ask: *"Finally, any specific requirements I should know about? For example:"*
+- *"Desired tone (e.g., formal, conversational, inspirational)"*
+- *"Must-include topics or data points"*
+- *"Specific constraints (e.g., 'must include case studies', 'avoid jargon')"*
+- *"Deadline or other logistics"*
 
 ---
 
-**CLARIFICATION CHECKPOINT:**
+### Inline Clarification Rules
 
-Before proceeding, review all answers and ask clarifying questions for:
+Apply these **immediately after each answer** (do not wait until all questions are asked):
 
-- **If content source is unclear:** Ask "Can you provide more details about [topic]? What are the main points you want to cover?"
-- **If slide count seems inappropriate:** Ask "Based on your content, I'm thinking [X] slides. Does this sound right, or would you prefer more/fewer?"
-- **If audience is vague:** Ask "Can you be more specific about the audience? What is their background/expertise level?"
-- **If context is missing:** Ask "Where and how will this be presented? (e.g., 30-minute conference talk, 5-minute pitch, self-paced review)"
-- **If branding is ambiguous:** Ask "Do you have specific brand colors, fonts, or style guidelines I should follow?"
-- **If any answer is "I don't know":** Provide options and ask user to choose
+| Condition | Follow-up |
+|---|---|
+| Content source is fewer than 2 sentences | *"Can you provide more details? What are the main points you want to cover?"* |
+| Slide count is outside 3-25 range | *"That's [unusually few/quite a lot]. Based on your content, I'd suggest around [X] slides. Would that work?"* |
+| Audience is vague (e.g., "everyone") | *"Can you be more specific? What is their background and expertise level with this topic?"* |
+| Context is missing duration | *"How long will the presentation be? This helps me decide how much content fits per slide."* |
+| Branding is ambiguous | *"Do you have specific brand colors, fonts, or a style guide I should follow?"* |
+| Any answer is "I don't know" | Provide 2-3 concrete options and ask the user to pick one |
 
-**STOP HERE** if any critical information is missing or unclear. Ask follow-up questions until you have complete, specific answers.
+**STOP** if any of these **required** fields are still unclear after follow-up: content source, audience, and context. The remaining fields (slide count, template, branding, additional requirements) can fall back to sensible defaults.
 
 ---
+
+### Store Responses
 
 **STORE ALL RESPONSES** in memory as TOON structure:
 ```toon
-content_source: free_text|file_path
-content: ...
-slide_count: number|auto
-template_path: path|none
-branding: ...
-audience: ...
-context: ...
-additional_requirements: ...
+content_source_type: free_text | file_path
+content_source_value: <the free text description OR the file path string>
+content_text: <the actual content text - same as above for free text, or the loaded file contents for file_path>
+slide_count: <number> | auto
+slide_count_note: content slides only; title and closing slides are added automatically
+template_path: <path string> | none
+branding_type: none | file_path | description
+branding_value: <none | file path string | free text description of brand guidelines>
+audience: <detailed audience description>
+context: <presentation format and setting>
+duration: <estimated duration, e.g., "30 minutes" | unknown>
+tone: <desired tone, e.g., "professional", "conversational", "inspirational" | not specified>
+additional_requirements: <any extra constraints, must-includes, or logistics>
 ```
 
 **TODO CHECKLIST:**
-- [ ] Ask all 7 parameter questions
-- [ ] Clarify any unclear or incomplete responses
+- [ ] Ask all 7 parameter questions **one at a time, sequentially**
+- [ ] Apply inline clarification rules after each answer; follow up on any vague or incomplete responses immediately
 - [ ] Store all responses in memory as TOON structure
-- [ ] Validate file paths (if provided)
-- [ ] Present summary to user for confirmation
+- [ ] Validate any file paths provided (content source and/or template) exist and are accessible
+- [ ] Present a **complete** summary to user for confirmation (see below)
 - [ ] Wait for user approval before proceeding to Phase 1
 
 **VALIDATION:** 
-1. Review in-memory TOON structure and confirm all required fields are populated with specific information
-2. **Present summary to user:** "Based on your input, I will create a [X]-slide presentation about [topic] for [audience] in [context]. The design will be [description]. Is this correct?"
+1. Review in-memory TOON structure and confirm all required fields are populated with specific information (content, audience, and context are required; others have defaults)
+2. **Present a complete summary to user:**
+   > "Here's what I have so far:
+   > - **Topic:** [content summary]
+   > - **Content slides:** [X] (plus title and closing = [X+2] total)
+   > - **Template:** [using template at path / creating from scratch]
+   > - **Branding:** [brand description / no specific branding — I'll design based on the topic]
+   > - **Audience:** [audience description]
+   > - **Context:** [format, setting, duration]
+   > - **Tone:** [tone description]
+   > - **Additional requirements:** [requirements or 'none']
+   >
+   > Does this look correct? I'll proceed once you confirm."
 3. **Wait for user confirmation** before proceeding to Phase 1
-4. If user says "no" or requests changes, update the configuration and re-confirm
+4. If user says "no" or requests changes, update the relevant fields in the TOON structure and re-present the summary for confirmation
 
 ---
 
