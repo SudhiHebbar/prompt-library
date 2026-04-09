@@ -854,21 +854,24 @@ slide-1:
 3. **Create conversion script**
    - What: Write JavaScript file to convert HTML to PPTX
    - How: 
-     * Use html2pptx library
-     * Process each HTML file with html2pptx() function
-     * Add slides to presentation
+     * Use html2pptx library (htmlToPptxText converts HTML strings to PptxGenJS text items)
+     * Read each HTML file, convert with htmlToPptxText(), and add to a slide
      * Save with pptx.writeFile()
    - Output: convert.js file
    - Example:
      ```javascript
-     const { html2pptx } = require('html2pptx');
+     const { htmlToPptxText } = require('html2pptx');
      const PptxGenJS = require('pptxgenjs');
+     const fs = require('fs');
      
      const pptx = new PptxGenJS();
      
      // Process each slide
-     html2pptx('slide-1.html', pptx);
-     html2pptx('slide-2.html', pptx);
+     const slide1 = pptx.addSlide();
+     slide1.addText(htmlToPptxText(fs.readFileSync('slide-1.html', 'utf8')), { x: 0, y: 0, w: '100%', h: '100%' });
+     
+     const slide2 = pptx.addSlide();
+     slide2.addText(htmlToPptxText(fs.readFileSync('slide-2.html', 'utf8')), { x: 0, y: 0, w: '100%', h: '100%' });
      // ... all slides
      
      pptx.writeFile({ fileName: 'output.pptx' });
