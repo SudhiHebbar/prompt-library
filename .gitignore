@@ -1,0 +1,19 @@
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*
+
+# Editor and IDE files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Temporary files
+*.tmp
+*.bak
+*.log
